@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5a52b">
+  <title>MINDSET EDUCATION · VSAT 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #282d27;
+      --muted: #6f7267;
+      --bg: #fbf8f2;
+      --orange: #f5ab36;
+      --darkorange: #a76313;
+      --line: #e8e4da;
+      --green: #3d6351;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; border: 0; background: none; color: inherit; padding: 0; cursor: pointer; }
+    [role="button"] { cursor: pointer; }
+    button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 3px solid #a76313; outline-offset: 4px; }
+
+    .container { max-width: 1220px; margin: auto; padding: 0 32px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 248, 242, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .bar { height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .brand-mark { width: 42px; height: 47px; color: #e3981b; flex-shrink: 0; }
+    .brand-name { font-size: 21px; letter-spacing: -0.6px; font-weight: 800; line-height: 1.1; }
+    .brand-name small { font-size: 8.5px; font-weight: 600; letter-spacing: 3.5px; display: block; margin-top: 4px; }
+    .nav { display: flex; gap: 6px; }
+    .nav button { padding: 11px 16px; font-size: 13px; font-weight: 500; border-radius: 10px; color: #5f665a; }
+    .nav button:hover { background: #f2ecdf; }
+    .nav button.active { background: #fae6bf; color: #854d0a; font-weight: 600; }
+    .header-note { font-size: 11px; color: var(--green); border: 1px solid #dce3d5; padding: 9px 14px; border-radius: 25px; }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6c8c64; margin-right: 6px; }
+
+    main { min-height: calc(100vh - 170px); }
+    h1, h2, h3, p { margin: 0; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 1.5px; font-weight: 600; color: #8e754f; }
+    .eyebrow:before { content: ""; height: 2px; width: 22px; background: var(--orange); }
+
+    h1 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -1.5px; line-height: 1.18; font-weight: 700; }
+    h1 em { font-style: normal; color: var(--darkorange); }
+    .lead { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 480px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #3b2c14;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 15px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #efb449; transform: translateY(-2px); }
+    .button.outline { background: transparent; border-color: #dcd9cd; color: var(--ink); }
+    .button.outline:hover { background: #f1ecdf; }
+    .button.small { padding: 10px 14px; font-size: 12px; gap: 8px; }
+    .button svg, .text-link svg { width: 16px; height: 16px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    .hero { display: grid; grid-template-columns: 1.08fr 1fr; gap: 55px; align-items: center; padding: 56px 0; }
+    .hero h1 { margin: 20px 0; }
+    .micro { font-size: 12px; color: #7e8175; display: flex; align-items: center; gap: 8px; margin-top: 22px; }
+    .micro svg { width: 15px; height: 15px; color: var(--green); }
+
+    .hero-art { position: relative; height: 440px; border-radius: 110px 23px 23px 23px; background: #eeeadf; overflow: hidden; }
+    .grid-art {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(#bdb49a25 1px, transparent 1px), linear-gradient(90deg, #bdb49a25 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    .ring { position: absolute; width: 320px; height: 320px; right: -60px; top: -95px; border: 65px solid #eeb85f; border-radius: 50%; }
+    .orbit { position: absolute; width: 350px; height: 350px; top: 68px; left: 30px; border: 1px solid #c7c0ae; border-radius: 50%; }
+    .sheet {
+      position: absolute; width: 265px; left: 73px; top: 75px; background: #fffefa;
+      border-radius: 17px; padding: 25px; transform: rotate(-9deg); box-shadow: 0 25px 50px #5d503329;
+    }
+    .sheet-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; letter-spacing: 0.8px; color: #8e8e80; }
+    .sheet-top b { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #fbe9c9; color: #a06d24; font-size: 11px; }
+    .sheet h2 { margin-top: 20px; font-size: 33px; letter-spacing: -1px; font-weight: 700; }
+    .sheet p { font-size: 10px; color: #8b8c7f; margin-top: 8px; }
+    .line { height: 5px; border-radius: 3px; background: #eeeadf; margin-top: 13px; }
+    .line.short { width: 65%; }
+    .graph { width: 100%; height: 100px; margin: 18px 0 10px; }
+    .sheet-bottom { border-top: 1px solid #e9e5d9; padding-top: 12px; display: flex; justify-content: space-between; font-size: 9px; color: #8c8d81; }
+    .art-tag {
+      position: absolute; right: 19px; bottom: 48px; background: var(--green); color: #fffdf4;
+      padding: 16px 20px; border-radius: 13px; transform: rotate(5deg);
+      box-shadow: 0 8px 24px #31402b22; font-size: 10px; line-height: 1.65;
+    }
+    .art-tag strong { display: block; font-size: 18px; letter-spacing: -0.4px; margin: 2px 0; }
+    .spark { position: absolute; width: 33px; height: 33px; top: 30px; left: 27px; color: #cd871c; }
+    .formula { position: absolute; right: 10px; top: 150px; transform: rotate(90deg); font-family: Georgia, serif; font-size: 21px; color: #a9a18d; }
+
+    .section { padding-bottom: 58px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+    .section-head h2 { font-size: 25px; letter-spacing: -0.5px; font-weight: 700; }
+    .section-head p { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+    .text-link { font-size: 13px; font-weight: 600; color: #88612c; display: inline-flex; align-items: center; gap: 10px; }
+
+    .collection {
+      display: grid; grid-template-columns: 1.1fr 1fr; border: 1px solid var(--line);
+      border-radius: 23px; background: #fffdf8; overflow: hidden; transition: box-shadow .2s, transform .2s;
+    }
+    .collection:hover, .exam-card:hover { box-shadow: 0 12px 30px #53472d13; transform: translateY(-3px); }
+    .collection-art { position: relative; min-height: 225px; background: #f6e2bc; padding: 30px; overflow: hidden; }
+    .badge { display: inline-block; border: 1px solid #c5af7d88; border-radius: 25px; padding: 6px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; }
+    .year { position: absolute; font-size: 103px; line-height: 1; font-weight: 700; letter-spacing: -6px; bottom: -4px; left: 24px; color: #ac752728; }
+    .shape { position: absolute; width: 150px; height: 150px; border: 25px solid #d69c3d; right: 36px; top: 40px; border-radius: 45% 45% 10% 45%; transform: rotate(24deg); }
+    .collection-copy { display: flex; flex-direction: column; align-items: start; justify-content: center; padding: 33px 37px; }
+    .collection-copy h3 { font-size: 27px; letter-spacing: -0.6px; margin: 14px 0; font-weight: 700; }
+    .collection-copy p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 32px 0; border-top: 1px solid var(--line); }
+    .step-item { display: flex; gap: 14px; }
+    .step-number { width: 32px; min-width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #dfd4bc; border-radius: 50%; font-size: 11px; font-weight: 600; color: #9b7b44; }
+    .step-item h3 { font-size: 14px; font-weight: 600; margin: 4px 0 8px; }
+    .step-item p { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
+    .crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #8c8f81; padding-top: 24px; }
+    .crumbs button:hover { color: var(--darkorange); }
+    .crumbs b { font-weight: 600; color: var(--ink); }
+    .crumbs svg { width: 12px; height: 12px; color: #b3b5a5; }
+
+    .page-hero { position: relative; overflow: hidden; background: #eeebdf; padding: 38px 42px; margin: 24px 0 32px; border-radius: 23px; min-height: 230px; }
+    .page-hero.vsat { background: #f9e8c9; }
+    .page-hero h1 { position: relative; z-index: 1; font-size: 44px; letter-spacing: -1.2px; margin: 16px 0 12px; }
+    .page-hero .lead { position: relative; z-index: 1; font-size: 14px; max-width: 560px; }
+    .watermark { position: absolute; bottom: -36px; right: 25px; font-size: 170px; line-height: 1; font-weight: 700; letter-spacing: -8px; color: #b1a17e21; pointer-events: none; }
+    .halo { position: absolute; right: 95px; top: -80px; width: 275px; height: 275px; border: 42px solid #dac49966; border-radius: 50%; pointer-events: none; }
+
+    .catalog { padding-bottom: 65px; }
+    .exam-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .exam-card { border: 1px solid var(--line); border-radius: 20px; background: #fffdf8; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .exam-art { height: 175px; position: relative; background: #e8eee3; padding: 23px; overflow: hidden; }
+    .exam-number { position: absolute; right: 22px; bottom: -18px; font-size: 120px; font-weight: 700; letter-spacing: -6px; color: #4c705c33; }
+    .exam-orbit { position: absolute; width: 115px; height: 115px; border: 1px solid #7a936666; border-radius: 50%; left: 30px; bottom: 20px; }
+    .exam-orbit:after { content: ""; position: absolute; inset: 20px; border: 1px solid #7a936666; transform: rotate(45deg); }
+    .exam-copy { padding: 24px; }
+    .exam-copy h3 { font-size: 22px; letter-spacing: -0.4px; margin: 12px 0; font-weight: 700; }
+    .exam-copy p { font-size: 13px; line-height: 1.75; color: var(--muted); margin-bottom: 22px; }
+    .exam-card-bottom { border-top: 1px solid var(--line); padding-top: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .arrow-disc { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fae8c7; }
+    .arrow-disc svg { height: 15px; width: 15px; }
+    .note { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--muted); line-height: 1.7; margin-top: 24px; }
+    .note svg { min-width: 16px; width: 16px; height: 16px; color: var(--green); }
+
+    .guide { max-width: 770px; margin: 36px auto 64px; }
+    .guide h1 { font-size: 40px; letter-spacing: -1px; margin: 18px 0 28px; }
+    .guide-row { display: flex; gap: 18px; padding: 25px; border: 1px solid var(--line); background: #fffefa; border-radius: 18px; margin-bottom: 15px; }
+    .guide-row .step-number { background: #fae6bf; border: 0; }
+    .guide-row h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .guide-row p { font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+
+    .exam-container { max-width: 1420px; margin: auto; padding: 0 28px 35px; }
+    .exam-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; flex-wrap: wrap; }
+    .exam-toolbar h1 { font-size: 24px; letter-spacing: -0.5px; line-height: 1.4; }
+    .exam-toolbar p { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .toolbar-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .frame-wrap { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 30px #4c42290a; }
+    .exam-frame { display: block; border: 0; width: 100%; height: 900px; min-height: 900px; background: #ffffff; }
+    .frame-bar { padding: 11px 17px; border-bottom: 1px solid #ede5d6; background: #fff9ee; font-size: 12px; color: #8a7144; display: flex; align-items: center; }
+    .frame-bar .dot { background: #c99338; }
+    .frame-help { font-size: 13px; color: var(--muted); line-height: 1.8; padding: 16px 2px; }
+    .frame-help a { text-decoration: underline; text-underline-offset: 3px; color: #a16c20; font-weight: 500; }
+    .exam-alert { font-size: 13px; color: #a16c20; padding-bottom: 10px; font-weight: 500; }
+    .frame-wrap:fullscreen { border: 0; border-radius: 0; overflow: auto; }
+    .frame-wrap:fullscreen .exam-frame { height: calc(100vh - 42px); min-height: calc(100vh - 42px); }
+    .exit-full { display: none; position: fixed; right: 18px; bottom: 18px; z-index: 30; box-shadow: 0 3px 15px #0003; }
+    .frame-wrap:fullscreen .exit-full { display: inline-flex; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; color: #8b8e7f; }
+    .footer-inner strong { font-size: 12px; letter-spacing: 1.2px; font-weight: 700; color: #6e7462; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links button { padding: 4px; color: inherit; }
+    .footer-links button:hover { color: var(--darkorange); }
+
+    @media (max-width: 1000px) {
+      .header-note { display: none; }
+      .hero { gap: 27px; }
+      .hero h1 { font-size: 48px; }
+      .hero-art { height: 410px; }
+      .sheet { left: 35px; width: 250px; }
+      .art-tag { right: 12px; bottom: 35px; }
+      .exam-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 740px) {
+      .container { padding: 0 20px; }
+      .bar { height: 74px; gap: 12px; }
+      .brand-mark { width: 32px; height: 37px; }
+      .brand-name { font-size: 17px; }
+      .brand-name small { font-size: 7.5px; letter-spacing: 2.8px; }
+      .nav { gap: 2px; }
+      .nav button { font-size: 12px; padding: 8px 10px; }
+      .nav button:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 36px 0 40px; gap: 32px; }
+      .hero h1 { font-size: 42px; letter-spacing: -1px; }
+      .hero-art { height: 370px; border-radius: 80px 20px 20px 20px; }
+      .sheet { top: 50px; left: 17%; width: 242px; }
+      .orbit { width: 300px; height: 300px; left: 10%; top: 45px; }
+      .ring { width: 250px; height: 250px; border-width: 50px; right: -45px; top: -75px; }
+      .art-tag { right: 16px; bottom: 28px; padding: 14px 16px; }
+      .art-tag strong { font-size: 16px; }
+      .formula { right: 2px; font-size: 18px; }
+      .collection { grid-template-columns: 1fr; }
+      .collection-art { min-height: 185px; }
+      .shape { height: 130px; width: 130px; top: 28px; }
+      .collection-copy { padding: 25px; }
+      .section-head h2 { font-size: 22px; }
+      .steps { grid-template-columns: 1fr; gap: 22px; }
+      .section { padding-bottom: 40px; }
+      .page-hero { padding: 28px 24px; min-height: 215px; margin-top: 20px; }
+      .page-hero h1 { font-size: 34px; letter-spacing: -0.8px; }
+      .halo { right: -90px; width: 230px; height: 230px; border-width: 35px; opacity: .65; }
+      .watermark { font-size: 130px; right: 10px; bottom: -26px; }
+      .exam-grid { grid-template-columns: 1fr; }
+      .catalog { padding-bottom: 45px; }
+      .exam-container { padding: 0 12px 25px; }
+      .exam-toolbar { flex-direction: column; align-items: start; padding: 20px 4px; gap: 15px; }
+      .toolbar-actions { width: 100%; }
+      .toolbar-actions .button { flex: 1; padding: 11px 10px; }
+      .frame-wrap { border-radius: 11px; }
+      .guide h1 { font-size: 31px; }
+      .guide-row { padding: 20px 18px; gap: 14px; }
+      .footer-inner { flex-direction: column; align-items: start; gap: 10px; }
+    }
+    @media (max-width: 380px) {
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 36px; }
+      .sheet { left: 10%; }
+      .actions .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <button type="button" class="brand" onclick="go('home')" aria-label="MINDSET EDUCATION — Trang chủ">
+        <svg class="brand-mark" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+          <path d="M15 37C15 28 6 27 6 18a18 18 0 0 1 36 0c0 9-9 10-9 19M16 38h16M17 44h14M20 50h8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M24 32V18m0 4c-10 0-11-11-4-11 4 0 4 5 4 5s0-5 4-5c7 0 6 11-4 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">MINDSET<small>EDUCATION</small></span>
+      </button>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button type="button" data-nav="home" onclick="go('home')">Trang chủ</button>
+        <button type="button" data-nav="exam" onclick="go('exams')">Thi thử</button>
+        <button type="button" data-nav="guide" onclick="go('guide')">Hướng dẫn</button>
+      </nav>
+      <span class="header-note"><i class="dot"></i>Không gian luyện thi</span>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>MINDSET EDUCATION</strong>
+      <span>© 2026 Mindset Education</span>
+      <div class="footer-links">
+        <button type="button" onclick="go('vsat')">Thi thử VSAT</button>
+        <button type="button" onclick="go('guide')">Hướng dẫn làm bài</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var AZOTA = 'https://azota.vn/de-thi/i1svxf';
+    var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+    var chev = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>';
+    var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>';
+    var expand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';
+    var refresh = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8m0-5v5h-5"/></svg>';
+    var outside = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H4v17h17v-6"/></svg>';
+    var hintTimer = null;
+
+    function crumbs(items) {
+      var html = '<div class="crumbs"><button type="button" onclick="go(\'home\')">Trang chủ</button>';
+      for (var i = 0; i < items.length; i++) {
+        html += chev;
+        if (items[i][1]) {
+          html += '<button type="button" onclick="go(\'' + items[i][1] + '\')">' + items[i][0] + '</button>';
+        } else {
+          html += '<b>' + items[i][0] + '</b>';
+        }
+      }
+      return html + '</div>';
+    }
+
+    function steps() {
+      return '<div class="steps">' +
+        '<div class="step-item"><span class="step-number">01</span><div><h3>Chọn kỳ thi</h3><p>Vào Thi thử và chọn VSAT 2027.</p></div></div>' +
+        '<div class="step-item"><span class="step-number">02</span><div><h3>Chọn đề của bạn</h3><p>Mở Đề 01 trong danh sách đề thi.</p></div></div>' +
+        '<div class="step-item"><span class="step-number">03</span><div><h3>Tập trung làm bài</h3><p>Làm bài trực tiếp trong khung Azota tại website.</p></div></div>' +
+      '</div>';
+    }
+
+    function collection() {
+      return '<div class="collection" role="button" tabindex="0" onclick="go(\'vsat\')" onkeydown="if(event.key===\'Enter\')go(\'vsat\')">' +
+        '<div class="collection-art"><span class="badge">KỲ THI VSAT</span><div class="shape"></div><span class="year" aria-hidden="true">2027</span></div>' +
+        '<div class="collection-copy">' +
+          '<span class="eyebrow">ĐỀ THI MINDSET EDUCATION</span>' +
+          '<h3>Thi thử VSAT 2027</h3>' +
+          '<p>Không gian luyện tập dành cho kỳ thi VSAT 2027. Chọn đề và bắt đầu khi bạn đã sẵn sàng.</p>' +
+          '<span class="text-link">Khám phá bộ đề ' + arrow + '</span>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function homeView() {
+      return '<div class="container">' +
+        '<section class="hero">' +
+          '<div>' +
+            '<span class="eyebrow">MINDSET · KHÔNG GIAN THI THỬ</span>' +
+            '<h1>Sẵn sàng cho<br><em>VSAT 2027.</em></h1>' +
+            '<p class="lead">Một không gian gọn gàng để tập trung luyện thi.<br>Chọn kỳ thi, mở đề và bắt đầu hành trình của bạn.</p>' +
+            '<div class="actions">' +
+              '<button type="button" class="button" onclick="go(\'de01\')">Vào làm Đề 01 ngay ' + arrow + '</button>' +
+              '<button type="button" class="button outline" onclick="go(\'exams\')">Danh sách kỳ thi</button>' +
+            '</div>' +
+            '<div class="micro">' + check + 'Truy cập trực tiếp · Không cần tài khoản Mindset</div>' +
+          '</div>' +
+          '<div class="hero-art" aria-label="Minh họa đề thi VSAT 2027">' +
+            '<div class="grid-art"></div><div class="ring"></div><div class="orbit"></div>' +
+            '<svg class="spark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m20 1 4 15 15 4-15 4-4 15-4-15L1 20l15-4Z"/></svg>' +
+            '<span class="formula" aria-hidden="true">f(x) = ax² + bx + c</span>' +
+            '<div class="sheet" aria-hidden="true">' +
+              '<div class="sheet-top">MINDSET EDUCATION<b>M</b></div>' +
+              '<h2>VSAT 2027</h2>' +
+              '<p>BỘ ĐỀ THI THỬ · ĐỀ 01</p>' +
+              '<div class="line"></div><div class="line short"></div>' +
+              '<svg class="graph" viewBox="0 0 230 105" fill="none">' +
+                '<path d="M10 83h210M50 5v95" stroke="#dcd9cc"/>' +
+                '<path d="M9 15c32 110 86 110 119 10 13-40 26-30 32 10 5 34 14 43 55 17" stroke="#d3912d" stroke-width="2.5"/>' +
+                '<circle cx="93" cy="69" r="4" fill="#3d6351"/>' +
+              '</svg>' +
+              '<div class="sheet-bottom"><span>THI THỬ VSAT</span><span>01 / 2027</span></div>' +
+            '</div>' +
+            '<div class="art-tag">BẮT ĐẦU TỪ HÔM NAY<strong>Chọn đề. Tập trung.</strong>Mỗi bài thi là một lần luyện tập.</div>' +
+          '</div>' +
+        '</section>' +
+        '<section class="section">' +
+          '<div class="section-head">' +
+            '<div><h2>Kỳ thi đang mở</h2><p>Đề thi được tuyển chọn bởi Mindset Education.</p></div>' +
+            '<button type="button" class="text-link" onclick="go(\'exams\')">Xem kỳ thi ' + arrow + '</button>' +
+          '</div>' +
+          collection() +
+        '</section>' +
+        steps() +
+      '</div>';
+    }
+
+    function examsView() {
+      return '<div class="container">' +
+        crumbs([['Thi thử']]) +
+        '<section class="page-hero">' +
+          '<div class="halo"></div>' +
+          '<span class="eyebrow">KHÔNG GIAN LUYỆN THI</span>' +
+          '<h1>Chọn kỳ thi.<br><em>Bắt đầu luyện tập.</em></h1>' +
+          '<p class="lead">Tìm bộ đề phù hợp với mục tiêu của bạn. Mở bài thi ngay trong website Mindset Education.</p>' +
+          '<span class="watermark" aria-hidden="true">VSAT</span>' +
+        '</section>' +
+        '<section class="section">' +
+          '<div class="section-head"><div><h2>Danh sách kỳ thi</h2><p>Chọn VSAT 2027 để xem đề thi.</p></div></div>' +
+          collection() +
+        '</section>' +
+        steps() +
+      '</div>';
+    }
+
+    function vsatView() {
+      return '<div class="container">' +
+        crumbs([['Thi thử', 'exams'], ['VSAT 2027']]) +
+        '<section class="page-hero vsat">' +
+          '<div class="halo"></div>' +
+          '<span class="eyebrow">MINDSET EDUCATION · VSAT</span>' +
+          '<h1>VSAT <em>2027</em></h1>' +
+          '<p class="lead">Chọn đề, dành một khoảng thời gian yên tĩnh và tập trung làm bài. Đề thi được mở trực tiếp qua Azota.</p>' +
+          '<span class="watermark" aria-hidden="true">2027</span>' +
+        '</section>' +
+        '<section class="catalog">' +
+          '<div class="section-head"><div><h2>Chọn đề thi của bạn</h2><p>01 đề thi đang có trong bộ đề VSAT 2027.</p></div></div>' +
+          '<div class="exam-grid">' +
+            '<div class="exam-card" role="button" tabindex="0" onclick="go(\'de01\')" onkeydown="if(event.key===\'Enter\')go(\'de01\')" aria-label="Làm Đề 01 — VSAT 2027">' +
+              '<div class="exam-art"><span class="badge">VSAT 2027</span><div class="exam-orbit"></div><span class="exam-number" aria-hidden="true">01</span></div>' +
+              '<div class="exam-copy">' +
+                '<span class="eyebrow">ĐỀ THI THỬ</span>' +
+                '<h3>Đề 01</h3>' +
+                '<p>Đề 1 - VSAT 2027<br>MINDSET EDUCATION</p>' +
+                '<div class="exam-card-bottom"><span>Vào làm bài</span><span class="arrow-disc">' + arrow + '</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="note">' + check + 'Bạn không cần đăng nhập tài khoản Mindset để mở đề.</div>' +
+        '</section>' +
+      '</div>';
+    }
+
+    function guideView() {
+      return '<div class="container">' +
+        crumbs([['Hướng dẫn']]) +
+        '<section class="guide">' +
+          '<span class="eyebrow">BẮT ĐẦU THẬT ĐƠN GIẢN</span>' +
+          '<h1>Ba bước để vào bài thi.</h1>' +
+          '<div class="guide-row"><span class="step-number">01</span><div><h2>Mở Thi thử → VSAT 2027</h2><p>Chọn Thi thử ở thanh điều hướng, sau đó mở bộ đề VSAT 2027.</p></div></div>' +
+          '<div class="guide-row"><span class="step-number">02</span><div><h2>Chọn Đề 01</h2><p>Bấm vào thẻ Đề 01 để mở trang làm bài. Website Mindset không yêu cầu đăng nhập.</p></div></div>' +
+          '<div class="guide-row"><span class="step-number">03</span><div><h2>Làm bài trong khung Azota</h2><p>Thực hiện theo hướng dẫn trong đề Azota. Bạn có thể bấm tải lại khung thi, phóng to hoặc mở đề ở tab riêng nếu thiết bị chặn nhúng.</p></div></div>' +
+          '<div class="actions"><button type="button" class="button" onclick="go(\'de01\')">Vào Đề 01 ngay ' + arrow + '</button></div>' +
+        '</section>' +
+      '</div>';
+    }
+
+    function de01View() {
+      return '<div class="exam-container">' +
+        crumbs([['Thi thử', 'exams'], ['VSAT 2027', 'vsat'], ['Đề 01']]) +
+        '<div class="exam-toolbar">' +
+          '<div>' +
+            '<h1>Đề 01 <span style="font-weight:400;color:#a4a693">/</span> VSAT 2027</h1>' +
+            '<p>MINDSET EDUCATION · Bài thi trực tiếp trên Azota</p>' +
+          '</div>' +
+          '<div class="toolbar-actions">' +
+            '<button type="button" class="button outline small" onclick="reloadExam()">' + refresh + 'Tải lại đề</button>' +
+            '<button type="button" class="button outline small" onclick="toggleFull()">' + expand + 'Phóng to</button>' +
+            '<a class="button small" href="' + AZOTA + '" target="_blank" rel="noopener noreferrer">Mở tab riêng ' + outside + '</a>' +
+          '</div>' +
+        '</div>' +
+        '<div id="exam-alert" class="exam-alert" role="status"></div>' +
+        '<section id="frame-wrap" class="frame-wrap" aria-label="Khung làm bài Đề 01 — VSAT 2027">' +
+          '<div class="frame-bar" id="frame-bar" role="status"><i class="dot"></i><span>Đang kết nối tới đề thi Azota…</span></div>' +
+          '<iframe class="exam-frame" id="azota-frame" width="100%" height="900" src="' + AZOTA + '" title="Đề 1 - VSAT 2027 - MINDSET EDUCATION" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+          '<button type="button" class="button small exit-full" onclick="exitFull()">Thu nhỏ khung thi</button>' +
+        '</section>' +
+        '<p class="frame-help">Nếu khung thi bị trắng do trình duyệt chặn nhúng bên thứ ba, bạn có thể bấm <b>Tải lại đề</b> hoặc <a href="' + AZOTA + '" target="_blank" rel="noopener noreferrer">mở đề trực tiếp trên Azota</a>.</p>' +
+      '</div>';
+    }
+
+    window.reloadExam = function () {
+      var frame = document.getElementById('azota-frame');
+      var bar = document.querySelector('#frame-bar span');
+      var alertBox = document.getElementById('exam-alert');
+      if (bar) bar.textContent = 'Đang tải lại đề thi…';
+      if (alertBox) alertBox.textContent = '';
+      if (frame) frame.src = AZOTA;
+    };
+
+    window.toggleFull = function () {
+      var wrap = document.getElementById('frame-wrap');
+      var alertBox = document.getElementById('exam-alert');
+      if (wrap && wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(function () {
+          if (alertBox) alertBox.textContent = 'Google Sites đang khóa chế độ phóng to khung nhúng. Bạn có thể bấm “Mở tab riêng”.';
+        });
+      } else if (alertBox) {
+        alertBox.textContent = 'Thiết bị này chưa hỗ trợ phóng to khung. Bạn có thể bấm “Mở tab riêng”.';
+      }
+    };
+
+    window.exitFull = function () {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    };
+
+    window.go = function (page) {
+      clearTimeout(hintTimer);
+      var app = document.getElementById('app');
+      if (page === 'exams') app.innerHTML = examsView();
+      else if (page === 'vsat') app.innerHTML = vsatView();
+      else if (page === 'de01') app.innerHTML = de01View();
+      else if (page === 'guide') app.innerHTML = guideView();
+      else { page = 'home'; app.innerHTML = homeView(); }
+
+      var navKey = (page === 'exams' || page === 'vsat' || page === 'de01') ? 'exam' : (page === 'guide' ? 'guide' : 'home');
+      var navBtns = document.querySelectorAll('[data-nav]');
+      for (var i = 0; i < navBtns.length; i++) {
+        navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-nav') === navKey);
+      }
+
+      window.scrollTo(0, 0);
+
+      if (page === 'de01') {
+        var frame = document.getElementById('azota-frame');
+        var bar = document.querySelector('#frame-bar span');
+        var alertBox = document.getElementById('exam-alert');
+        if (frame) {
+          frame.onload = function () {
+            clearTimeout(hintTimer);
+            if (bar) bar.textContent = 'Đề 01 — VSAT 2027 (Azota)';
+            if (alertBox) alertBox.textContent = '';
+          };
+          hintTimer = setTimeout(function () {
+            if (alertBox) alertBox.textContent = 'Khung đề tải chậm hoặc bị chặn nhúng. Hãy thử bấm “Tải lại đề” hoặc “Mở tab riêng”.';
+          }, 12000);
+        }
+      }
+    };
+
+    go('home');
+  </script>
+</body>
+</html>
