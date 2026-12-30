@@ -11,7 +11,7 @@
       var segs = loc.pathname.split('/').filter(Boolean);
       var base = '/';
       var route = '';
-      if (isGithub && segs.length > 0 && segs[0] !== 'thi-thu' && segs[0] !== 'huong-dan') {
+      if (isGithub && segs.length > 0 && segs[0] !== 'thi-thu' && segs[0] !== 'bai-viet' && segs[0] !== 'huong-dan') {
         base = '/' + segs[0] + '/';
         route = segs.slice(1).join('/');
       } else {
