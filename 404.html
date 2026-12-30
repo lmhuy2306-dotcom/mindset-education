@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINDSET EDUCATION</title>
+  <script>
+    (function () {
+      var loc = window.location;
+      var isGithub = /\.github\.io$/i.test(loc.hostname);
+      var segs = loc.pathname.split('/').filter(Boolean);
+      var base = '/';
+      var route = '';
+      if (isGithub && segs.length > 0 && segs[0] !== 'thi-thu' && segs[0] !== 'huong-dan') {
+        base = '/' + segs[0] + '/';
+        route = segs.slice(1).join('/');
+      } else {
+        route = segs.join('/');
+      }
+      var target = base + (route ? ('?p=' + encodeURIComponent(route)) : '') + (loc.hash || '');
+      loc.replace(target);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

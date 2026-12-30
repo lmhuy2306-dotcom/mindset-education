@@ -1603,6 +1603,63 @@
     var lbList = null;
     var lbIndex = 0;
 
+    /* =========================================================================
+       ĐIỀU HƯỚNG ĐƯỜNG DẪN NHÁNH CON (/thi-thu, /huong-dan, /thi-thu/vsat-2027)
+       Tự động tương thích cả GitHub Pages (.../mindset-education/) và tên miền riêng
+       ========================================================================= */
+    var CAN_PUSH_STATE =
+      (window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+      !!(window.history && window.history.pushState);
+
+    var BASE_PATH = (function () {
+      if (!CAN_PUSH_STATE) return '/';
+      var isGithub = /\.github\.io$/i.test(window.location.hostname);
+      var segs = window.location.pathname.split('/').filter(Boolean);
+      if (isGithub && segs.length > 0 && segs[0] !== 'thi-thu' && segs[0] !== 'huong-dan' && segs[0] !== 'index.html') {
+        return '/' + segs[0] + '/';
+      }
+      return '/';
+    })();
+
+    function normalizePath(p) {
+      return (p || '').replace(/^\/+|\/+$/g, '');
+    }
+
+    function updateUrl(subPath, mode) {
+      if (!CAN_PUSH_STATE || mode === 'none') return;
+      var clean = normalizePath(subPath);
+      var target = BASE_PATH + clean;
+      try {
+        var currentFull = window.location.pathname + window.location.search;
+        if (mode === 'replace') {
+          if (currentFull !== target) window.history.replaceState({ route: clean }, '', target);
+        } else if (currentFull !== target) {
+          window.history.pushState({ route: clean }, '', target);
+        }
+      } catch (e) {}
+    }
+
+    function readRouteFromLocation() {
+      if (!CAN_PUSH_STATE) return '';
+      /* Kiểm tra tham số ?p=... khi người dùng vào thẳng link con qua 404.html */
+      var search = window.location.search || '';
+      var match = search.match(/[?&]p=([^&]+)/);
+      if (match && match[1]) {
+        try {
+          return normalizePath(decodeURIComponent(match[1]));
+        } catch (e) {
+          return normalizePath(match[1]);
+        }
+      }
+      var path = window.location.pathname || '/';
+      if (path.indexOf(BASE_PATH) === 0) {
+        path = path.slice(BASE_PATH.length);
+      }
+      path = normalizePath(path);
+      if (path === 'index.html') return '';
+      return path;
+    }
+
     function isPlaceholderUrl(url) {
       return !url || url.indexOf('dedededede.com') !== -1;
     }
@@ -1679,7 +1736,7 @@
       for (var i = 0; i < EXAM_CATEGORIES.length; i++) {
         if (EXAM_CATEGORIES[i].id === catId) return EXAM_CATEGORIES[i];
       }
-      return EXAM_CATEGORIES[0];
+      return null;
     }
 
     function findExamById(examId) {
@@ -1749,13 +1806,13 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    window.openCategory = function (catId) {
+    window.openCategory = function (catId, urlMode) {
       clearTimeout(hintTimer);
       closeLightbox();
       var frame = document.getElementById('exam-frame');
       if (frame && frame.src !== 'about:blank') frame.src = 'about:blank';
 
-      var cat = findCategory(catId);
+      var cat = findCategory(catId) || EXAM_CATEGORIES[0];
       currentCategory = cat;
 
       document.getElementById('cat-crumb-name').textContent = cat.shortTitle;
@@ -1810,16 +1867,17 @@
       showView('view-category');
       setActiveNav('exam');
       document.title = cat.title + ' | MINDSET EDUCATION';
+      updateUrl('thi-thu/' + cat.id, urlMode || 'push');
       window.scrollTo(0, 0);
     };
 
-    window.openExam = function (catId, examId) {
+    window.openExam = function (catId, examId, urlMode) {
       clearTimeout(hintTimer);
       closeLightbox();
 
       var found = findExamById(examId);
       if (!found) {
-        openCategory(catId);
+        openCategory(catId, urlMode);
         return;
       }
 
@@ -1873,6 +1931,7 @@
         }
       }
 
+      updateUrl('thi-thu/' + currentCategory.id + '/' + currentExam.id, urlMode || 'push');
       window.scrollTo(0, 0);
     };
 
@@ -1904,7 +1963,7 @@
       }
     };
 
-    window.go = function (page) {
+    window.go = function (page, urlMode) {
       clearTimeout(hintTimer);
       closeLightbox();
 
@@ -1915,18 +1974,58 @@
         showView('view-exams');
         setActiveNav('exam');
         document.title = 'Thi thử | MINDSET EDUCATION';
+        updateUrl('thi-thu', urlMode || 'push');
       } else if (page === 'guide') {
         showView('view-guide');
         setActiveNav('guide');
         document.title = 'Hướng dẫn | MINDSET EDUCATION';
+        updateUrl('huong-dan', urlMode || 'push');
       } else {
         showView('view-home');
         setActiveNav('home');
         document.title = 'MINDSET EDUCATION · Strong Mindset - Strong Future';
+        updateUrl('', urlMode || 'push');
       }
 
       window.scrollTo(0, 0);
     };
+
+    function syncFromRoute(urlMode) {
+      var route = readRouteFromLocation();
+      var parts = route ? route.split('/') : [];
+
+      if (parts.length === 0) {
+        go('home', urlMode);
+      } else if (parts[0] === 'huong-dan') {
+        go('guide', urlMode);
+      } else if (parts[0] === 'thi-thu') {
+        if (parts.length === 1) {
+          go('exams', urlMode);
+        } else if (parts.length === 2) {
+          var cat = findCategory(parts[1]);
+          if (cat) openCategory(cat.id, urlMode);
+          else go('exams', urlMode);
+        } else {
+          var found = findExamById(parts[2]);
+          if (found) openExam(found.cat.id, found.exam.id, urlMode);
+          else {
+            var fallbackCat = findCategory(parts[1]);
+            if (fallbackCat) openCategory(fallbackCat.id, urlMode);
+            else go('exams', urlMode);
+          }
+        }
+      } else {
+        go('home', urlMode);
+      }
+    }
+
+    /* Hỗ trợ nút Quay lại / Tiến tới trên trình duyệt */
+    window.addEventListener('popstate', function () {
+      syncFromRoute('none');
+    });
+
+    /* Khởi tạo đúng trang khi người dùng mở thẳng link /thi-thu hoặc /huong-dan */
+    syncFromRoute('replace');
 
     document.addEventListener('keydown', function (e) {
       var lb = document.getElementById('lightbox');
