@@ -11,14 +11,21 @@
       var current = new URL(window.location.href);
       if (!/^https?:$/.test(current.protocol)) return;
       var parts = current.pathname.split('/').filter(Boolean);
-      var roots = ['thi-thu','bai-viet','huong-dan','tin-tuc','ve-mindset','khoa-hoc',
-        'tai-lieu','doi-ngu','minh-chung','goc-hoc-tap','lien-he','dang-ky','index.html','404.html'];
-      var isProject = /\.github\.io$/i.test(current.hostname) && parts.length && !roots.includes(parts[0]);
+      var roots = ['thi-thu','bai-viet','huong-dan','tin-tuc','khoa-hoc','tai-lieu',
+        'doi-ngu','minh-chung','y-nghia-logo','lien-he','dang-ky','index.html','404.html'];
+      // Các liên kết cũ được đưa về trang chủ.
+      var retired = ['ve-mindset','goc-hoc-tap'];
+      var isProject = /\.github\.io$/i.test(current.hostname) && parts.length && !roots.includes(parts[0]) && !retired.includes(parts[0]);
       var base = isProject ? '/' + parts.shift() + '/' : '/';
       var path = parts.join('/');
       if (!path || path === '404.html' || path === 'index.html') return;
       current.pathname = base;
-      current.searchParams.set('p', path);
+      if (retired.includes(parts[0])) {
+        current.hash = '';
+        current.searchParams.delete('p');
+      } else {
+        current.searchParams.set('p', path);
+      }
       window.location.replace(current.href);
     }());
   </script>
