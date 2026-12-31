@@ -1,26 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MINDSET EDUCATION</title>
+  <meta name="robots" content="noindex">
+  <title>Mindset Education</title>
   <script>
+    // GitHub Pages trả trang này khi mở trực tiếp đường dẫn con.
     (function () {
-      var loc = window.location;
-      var isGithub = /\.github\.io$/i.test(loc.hostname);
-      var segs = loc.pathname.split('/').filter(Boolean);
-      var base = '/';
-      var route = '';
-      if (isGithub && segs.length > 0 && segs[0] !== 'thi-thu' && segs[0] !== 'bai-viet' && segs[0] !== 'huong-dan') {
-        base = '/' + segs[0] + '/';
-        route = segs.slice(1).join('/');
-      } else {
-        route = segs.join('/');
-      }
-      var target = base + (route ? ('?p=' + encodeURIComponent(route)) : '') + (loc.hash || '');
-      loc.replace(target);
-    })();
+      var current = new URL(window.location.href);
+      if (!/^https?:$/.test(current.protocol)) return;
+      var parts = current.pathname.split('/').filter(Boolean);
+      var roots = ['thi-thu','bai-viet','huong-dan','tin-tuc','ve-mindset','khoa-hoc',
+        'tai-lieu','doi-ngu','minh-chung','goc-hoc-tap','lien-he','dang-ky','index.html','404.html'];
+      var isProject = /\.github\.io$/i.test(current.hostname) && parts.length && !roots.includes(parts[0]);
+      var base = isProject ? '/' + parts.shift() + '/' : '/';
+      var path = parts.join('/');
+      if (!path || path === '404.html' || path === 'index.html') return;
+      current.pathname = base;
+      current.searchParams.set('p', path);
+      window.location.replace(current.href);
+    }());
   </script>
+  <style>
+    body{font:16px/1.6 system-ui,sans-serif;background:#fbf8f2;color:#282d27;margin:12vh auto;max-width:36rem;padding:1.5rem}
+    a{display:inline-block;padding:.7rem 1.2rem;border-radius:.7rem;background:#f5ab36;color:inherit;text-decoration:none;font-weight:600}
+  </style>
 </head>
-<body></body>
+<body>
+  <strong>Mindset Education</strong>
+  <p>Nếu trang chưa tự chuyển, thầy cô, phụ huynh và học sinh có thể mở lại trang chủ.</p>
+  <a href="./index.html" id="home">Về trang chủ</a>
+  <script>
+    if (/^https?:$/.test(location.protocol)) document.getElementById('home').href =
+      /\.github\.io$/i.test(location.hostname) && location.pathname.split('/').filter(Boolean).length > 1 ?
+      '/' + location.pathname.split('/').filter(Boolean)[0] + '/' : '/';
+  </script>
+</body>
 </html>
